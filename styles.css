@@ -1,0 +1,361 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.survey-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.survey-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.survey-header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.survey-header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.survey-form {
+    padding: 30px;
+}
+
+.question-block {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.question-block:last-of-type {
+    border-bottom: none;
+}
+
+.question-block h3 {
+    color: #333;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.hint {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.radio-group,
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.radio-group label,
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 12px 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+}
+
+.radio-group label:hover,
+.checkbox-group label:hover {
+    background: #e9ecef;
+}
+
+.radio-group input[type="radio"],
+.checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #764ba2;
+    cursor: pointer;
+}
+
+.other-input {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.other-input label {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.other-input input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+    direction: rtl;
+}
+
+.other-input input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #764ba2;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.conditional-input {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.conditional-input label {
+    display: block;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.submit-section {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 60px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.thank-you {
+    padding: 60px 30px;
+    text-align: center;
+}
+
+.thank-you-content {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.thank-you h2 {
+    color: #333;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.thank-you p {
+    color: #666;
+    font-size: 1.1rem;
+}
+
+/* Section Divider */
+.section-divider {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    margin: 30px -30px;
+    padding: 25px 30px;
+    border-top: 3px solid #764ba2;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.section-divider h2 {
+    color: #764ba2;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.section-divider p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Solution Block */
+.solution-block {
+    background: #fafbfc;
+    margin: 0 -15px;
+    padding: 20px 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.solution-desc {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+    padding: 10px 15px;
+    background: white;
+    border-radius: 8px;
+    border-right: 3px solid #764ba2;
+}
+
+/* Rating Scale */
+.rating-scale {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.scale-label {
+    color: #888;
+    font-size: 0.85rem;
+    min-width: 60px;
+}
+
+.scale-options {
+    display: flex;
+    gap: 8px;
+}
+
+.scale-options label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.scale-options input[type="radio"] {
+    width: 0;
+    height: 0;
+    opacity: 0;
+    position: absolute;
+}
+
+.scale-options span {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 2px solid #dee2e6;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #666;
+    transition: all 0.2s ease;
+}
+
+.scale-options label:hover span {
+    border-color: #764ba2;
+    color: #764ba2;
+}
+
+.scale-options input[type="radio"]:checked + span {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: #764ba2;
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .survey-header {
+        padding: 30px 20px;
+    }
+
+    .survey-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .survey-form {
+        padding: 20px;
+    }
+
+    .question-block h3 {
+        font-size: 1rem;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 15px 30px;
+    }
+
+    .section-divider {
+        margin: 25px -20px;
+        padding: 20px;
+    }
+
+    .rating-scale {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .scale-options {
+        order: -1;
+    }
+
+    .scale-options span {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .solution-desc {
+        font-size: 0.9rem;
+    }
+}

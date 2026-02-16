@@ -1,0 +1,9 @@
+# OS files
+.DS_Store
+
+# Archives
+*.zip
+
+# IDE
+.idea/
+.vscode/

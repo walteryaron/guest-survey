@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>סקר אורחים - אישורי הגעה</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="survey-container">
+        <header class="survey-header">
+            <h1>סקר אורחים</h1>
+            <p>עזרו לנו לשפר את חווית אישורי ההגעה שלכם</p>
+        </header>
+
+        <form id="guestSurvey" class="survey-form">
+            <!-- Question 1 -->
+            <div class="question-block">
+                <h3>1. כמה פעמים השתתפתם באירועים בשנה האחרונה?</h3>
+                <div class="radio-group">
+                    <label><input type="radio" name="eventFrequency" value="1-2"> 1-2 אירועים</label>
+                    <label><input type="radio" name="eventFrequency" value="3-5"> 3-5 אירועים</label>
+                    <label><input type="radio" name="eventFrequency" value="6-10"> 6-10 אירועים</label>
+                    <label><input type="radio" name="eventFrequency" value="10+"> יותר מ-10 אירועים</label>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-block">
+                <h3>2. מה חסר לכם באישור הזמנה שאתם מקבלים?</h3>
+                <p class="hint">ניתן לבחור יותר מאפשרות אחת</p>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="missingInfo" value="location"> מיקום מדויק עם קישור לניווט</label>
+                    <label><input type="checkbox" name="missingInfo" value="parking"> מידע על חניה</label>
+                    <label><input type="checkbox" name="missingInfo" value="dresscode"> קוד לבוש</label>
+                    <label><input type="checkbox" name="missingInfo" value="schedule"> לוח זמנים של האירוע</label>
+                    <label><input type="checkbox" name="missingInfo" value="menu"> מידע על התפריט</label>
+                    <label><input type="checkbox" name="missingInfo" value="contact"> פרטי קשר של בעלי האירוע</label>
+                    <label><input type="checkbox" name="missingInfo" value="gifts"> מידע על מתנות/ברכות</label>
+                    <label><input type="checkbox" name="missingInfo" value="kids"> מידע האם מתאים לילדים</label>
+                </div>
+                <div class="other-input">
+                    <label>אחר:</label>
+                    <input type="text" name="missingInfoOther" placeholder="פרטו כאן...">
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-block">
+                <h3>3. מה היה עוזר לכם בתהליך אישור ההגעה?</h3>
+                <p class="hint">ניתן לבחור יותר מאפשרות אחת</p>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="helpfulFeatures" value="reminder"> תזכורת לפני האירוע</label>
+                    <label><input type="checkbox" name="helpfulFeatures" value="calendar"> הוספה אוטומטית ליומן</label>
+                    <label><input type="checkbox" name="helpfulFeatures" value="whatsapp"> אישור דרך וואטסאפ</label>
+                    <label><input type="checkbox" name="helpfulFeatures" value="sms"> אישור דרך SMS</label>
+                    <label><input type="checkbox" name="helpfulFeatures" value="plusone"> אפשרות לציין מלווים</label>
+                    <label><input type="checkbox" name="helpfulFeatures" value="dietary"> אפשרות לציין העדפות תזונה</label>
+                    <label><input type="checkbox" name="helpfulFeatures" value="transport"> תיאום הסעות עם אורחים אחרים</label>
+                    <label><input type="checkbox" name="helpfulFeatures" value="update"> עדכונים על שינויים באירוע</label>
+                </div>
+                <div class="other-input">
+                    <label>אחר:</label>
+                    <input type="text" name="helpfulFeaturesOther" placeholder="פרטו כאן...">
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-block">
+                <h3>4. מה הדרך המועדפת עליכם לקבל הזמנה לאירוע?</h3>
+                <div class="radio-group">
+                    <label><input type="radio" name="preferredMethod" value="whatsapp"> וואטסאפ</label>
+                    <label><input type="radio" name="preferredMethod" value="sms"> SMS</label>
+                    <label><input type="radio" name="preferredMethod" value="email"> אימייל</label>
+                    <label><input type="radio" name="preferredMethod" value="physical"> הזמנה פיזית בדואר</label>
+                    <label><input type="radio" name="preferredMethod" value="call"> שיחת טלפון</label>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-block">
+                <h3>5. האם נתקלתם בבעיות באישור הגעה לאירועים?</h3>
+                <div class="radio-group">
+                    <label><input type="radio" name="hadProblems" value="yes"> כן</label>
+                    <label><input type="radio" name="hadProblems" value="no"> לא</label>
+                </div>
+                <div class="conditional-input" id="problemsDetail" style="display: none;">
+                    <label>אנא פרטו:</label>
+                    <textarea name="problemsDescription" rows="3" placeholder="תארו את הבעיות שנתקלתם בהן..."></textarea>
+                </div>
+            </div>
+
+            <!-- Solution Validation Section -->
+            <div class="section-divider">
+                <h2>בדיקת פתרונות</h2>
+                <p>אנחנו שוקלים להוסיף את הפיצ'רים הבאים. עד כמה כל אחד מהם היה פותר לכם בעיות?</p>
+            </div>
+
+            <!-- Solution 1: Smart RSVP Link -->
+            <div class="question-block solution-block">
+                <h3>6. קישור אישור חכם בלחיצה אחת</h3>
+                <p class="solution-desc">קישור שמאפשר לאשר הגעה בלחיצה אחת, ללא צורך למלא טפסים</p>
+                <div class="rating-scale">
+                    <span class="scale-label">לא יעזור</span>
+                    <div class="scale-options">
+                        <label><input type="radio" name="solution1" value="1"><span>1</span></label>
+                        <label><input type="radio" name="solution1" value="2"><span>2</span></label>
+                        <label><input type="radio" name="solution1" value="3"><span>3</span></label>
+                        <label><input type="radio" name="solution1" value="4"><span>4</span></label>
+                        <label><input type="radio" name="solution1" value="5"><span>5</span></label>
+                    </div>
+                    <span class="scale-label">יעזור מאוד</span>
+                </div>
+            </div>
+
+            <!-- Solution 2: Digital Event Card -->
+            <div class="question-block solution-block">
+                <h3>7. כרטיס אירוע דיגיטלי</h3>
+                <p class="solution-desc">דף אחד עם כל המידע: מיקום, ניווט, חניה, לוח זמנים, קוד לבוש, ופרטי קשר</p>
+                <div class="rating-scale">
+                    <span class="scale-label">לא יעזור</span>
+                    <div class="scale-options">
+                        <label><input type="radio" name="solution2" value="1"><span>1</span></label>
+                        <label><input type="radio" name="solution2" value="2"><span>2</span></label>
+                        <label><input type="radio" name="solution2" value="3"><span>3</span></label>
+                        <label><input type="radio" name="solution2" value="4"><span>4</span></label>
+                        <label><input type="radio" name="solution2" value="5"><span>5</span></label>
+                    </div>
+                    <span class="scale-label">יעזור מאוד</span>
+                </div>
+            </div>
+
+            <!-- Solution 3: Auto Calendar -->
+            <div class="question-block solution-block">
+                <h3>8. הוספה אוטומטית ליומן</h3>
+                <p class="solution-desc">כפתור שמוסיף את האירוע ישירות ליומן שלכם (גוגל/אפל) עם תזכורות</p>
+                <div class="rating-scale">
+                    <span class="scale-label">לא יעזור</span>
+                    <div class="scale-options">
+                        <label><input type="radio" name="solution3" value="1"><span>1</span></label>
+                        <label><input type="radio" name="solution3" value="2"><span>2</span></label>
+                        <label><input type="radio" name="solution3" value="3"><span>3</span></label>
+                        <label><input type="radio" name="solution3" value="4"><span>4</span></label>
+                        <label><input type="radio" name="solution3" value="5"><span>5</span></label>
+                    </div>
+                    <span class="scale-label">יעזור מאוד</span>
+                </div>
+            </div>
+
+            <!-- Solution 4: WhatsApp Reminder -->
+            <div class="question-block solution-block">
+                <h3>9. תזכורת בוואטסאפ לפני האירוע</h3>
+                <p class="solution-desc">הודעה אוטומטית יום לפני האירוע עם כל הפרטים החשובים</p>
+                <div class="rating-scale">
+                    <span class="scale-label">לא יעזור</span>
+                    <div class="scale-options">
+                        <label><input type="radio" name="solution4" value="1"><span>1</span></label>
+                        <label><input type="radio" name="solution4" value="2"><span>2</span></label>
+                        <label><input type="radio" name="solution4" value="3"><span>3</span></label>
+                        <label><input type="radio" name="solution4" value="4"><span>4</span></label>
+                        <label><input type="radio" name="solution4" value="5"><span>5</span></label>
+                    </div>
+                    <span class="scale-label">יעזור מאוד</span>
+                </div>
+            </div>
+
+            <!-- Solution 5: Guest Count Update -->
+            <div class="question-block solution-block">
+                <h3>10. עדכון מספר אורחים בקלות</h3>
+                <p class="solution-desc">אפשרות לעדכן כמה אנשים מגיעים איתכם בכל שלב, בלי ליצור קשר עם בעלי האירוע</p>
+                <div class="rating-scale">
+                    <span class="scale-label">לא יעזור</span>
+                    <div class="scale-options">
+                        <label><input type="radio" name="solution5" value="1"><span>1</span></label>
+                        <label><input type="radio" name="solution5" value="2"><span>2</span></label>
+                        <label><input type="radio" name="solution5" value="3"><span>3</span></label>
+                        <label><input type="radio" name="solution5" value="4"><span>4</span></label>
+                        <label><input type="radio" name="solution5" value="5"><span>5</span></label>
+                    </div>
+                    <span class="scale-label">יעזור מאוד</span>
+                </div>
+            </div>
+
+            <!-- Solution 6: Dietary Preferences -->
+            <div class="question-block solution-block">
+                <h3>11. ציון העדפות תזונה באישור</h3>
+                <p class="solution-desc">אפשרות לציין צמחוני/טבעוני/אלרגיות ישירות באישור ההגעה</p>
+                <div class="rating-scale">
+                    <span class="scale-label">לא יעזור</span>
+                    <div class="scale-options">
+                        <label><input type="radio" name="solution6" value="1"><span>1</span></label>
+                        <label><input type="radio" name="solution6" value="2"><span>2</span></label>
+                        <label><input type="radio" name="solution6" value="3"><span>3</span></label>
+                        <label><input type="radio" name="solution6" value="4"><span>4</span></label>
+                        <label><input type="radio" name="solution6" value="5"><span>5</span></label>
+                    </div>
+                    <span class="scale-label">יעזור מאוד</span>
+                </div>
+            </div>
+
+            <!-- Solution 7: Cancel/Update Easy -->
+            <div class="question-block solution-block">
+                <h3>12. ביטול או שינוי אישור בקלות</h3>
+                <p class="solution-desc">אפשרות לשנות את האישור שלכם (מגיע/לא מגיע/מספר אורחים) בכל שלב דרך קישור</p>
+                <div class="rating-scale">
+                    <span class="scale-label">לא יעזור</span>
+                    <div class="scale-options">
+                        <label><input type="radio" name="solution7" value="1"><span>1</span></label>
+                        <label><input type="radio" name="solution7" value="2"><span>2</span></label>
+                        <label><input type="radio" name="solution7" value="3"><span>3</span></label>
+                        <label><input type="radio" name="solution7" value="4"><span>4</span></label>
+                        <label><input type="radio" name="solution7" value="5"><span>5</span></label>
+                    </div>
+                    <span class="scale-label">יעזור מאוד</span>
+                </div>
+            </div>
+
+            <!-- Priority Question -->
+            <div class="question-block">
+                <h3>13. מבין הפתרונות למעלה, מה הכי חשוב לכם?</h3>
+                <p class="hint">בחרו עד 3 פתרונות</p>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" name="topSolutions" value="oneClick"> קישור אישור בלחיצה אחת</label>
+                    <label><input type="checkbox" name="topSolutions" value="digitalCard"> כרטיס אירוע דיגיטלי</label>
+                    <label><input type="checkbox" name="topSolutions" value="calendar"> הוספה אוטומטית ליומן</label>
+                    <label><input type="checkbox" name="topSolutions" value="whatsappReminder"> תזכורת בוואטסאפ</label>
+                    <label><input type="checkbox" name="topSolutions" value="guestCount"> עדכון מספר אורחים</label>
+                    <label><input type="checkbox" name="topSolutions" value="dietary"> ציון העדפות תזונה</label>
+                    <label><input type="checkbox" name="topSolutions" value="easyCancel"> ביטול/שינוי בקלות</label>
+                </div>
+            </div>
+
+            <!-- Willingness to use -->
+            <div class="question-block">
+                <h3>14. אם היה קיים כלי שמאפשר את כל הפיצ'רים האלה, הייתם משתמשים בו?</h3>
+                <div class="radio-group">
+                    <label><input type="radio" name="wouldUse" value="definitely"> בהחלט כן</label>
+                    <label><input type="radio" name="wouldUse" value="probably"> כנראה שכן</label>
+                    <label><input type="radio" name="wouldUse" value="maybe"> אולי</label>
+                    <label><input type="radio" name="wouldUse" value="probablyNot"> כנראה שלא</label>
+                    <label><input type="radio" name="wouldUse" value="no"> לא</label>
+                </div>
+            </div>
+
+            <!-- Open feedback -->
+            <div class="question-block">
+                <h3>15. יש לכם רעיונות נוספים לפתרונות שיעזרו לכם?</h3>
+                <textarea name="additionalIdeas" rows="4" placeholder="נשמח לשמוע את הרעיונות שלכם..."></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="submit-section">
+                <button type="submit" class="submit-btn">שליחת הסקר</button>
+            </div>
+        </form>
+
+        <div id="thankYou" class="thank-you" style="display: none;">
+            <div class="thank-you-content">
+                <span class="heart-icon">💜</span>
+                <h2>תודה רבה!</h2>
+                <p>המשוב שלכם חשוב לנו מאוד ויעזור לנו לשפר את השירות</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
